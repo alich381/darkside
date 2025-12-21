@@ -224,7 +224,7 @@
       try {
         // NOTE: API TikWM kemungkinan kena CORS, ini contoh langsung fetch.
         // Kalau kena CORS, perlu proxy backend atau extension browser.
-        const response = await fetch(`https://api-ikyyofficiall-latest.vercel.app/download/tiktok?apikey=apikey?url=${encodeURIComponent(urlInput)}&hd=1`);
+        const response = await fetch(`https://api-ikyyofficiall-latest.vercel.app/download/tiktok?apikey=kyzz&url=${encodeURIComponent(urlInput)}&hd=1`);
         if (!response.ok) throw new Error("API error");
 
         const data = await response.json();
