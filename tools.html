@@ -169,17 +169,238 @@
       <p>Hasil: <span id="temp-result">0</span> °F</p>
     </div>
     
-<section class="tool-section">
-  <h2>iPhone Quote Generator</h2>
-  <input
-    type="text"
-    id="iqcInput"
-    placeholder="Format: jam|batre|Paketnya|pesan, Contoh: 18:00|40|Axis|hai hai"
-  />
-  <button id="iqcBtn">Buat Quote</button>
-  <p id="iqcError" style="color: #ff4d4d;"></p>
-  <div id="iqcResult" style="margin-top: 1rem;"></div>
-</section>
+           <div class="header-title">IPHONE QUOTE</div>
+            <button class="icon-btn" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button>
+        </header>
+
+        <div class="main-content">
+            
+            <div class="glass-card anim-element delay-1">
+                <div class="section-title">
+                    <i class="fa-solid fa-quote-right"></i>
+                    Quote Generator Panel
+                </div>
+                
+                <div class="input-group">
+                    <div class="label">
+                        <i class="fa-solid fa-clock"></i> Jam
+                    </div>
+                    <input type="text" class="input-box" id="time" placeholder="18:00" required>
+                    <div class="input-hint">Format: HH:MM</div>
+                </div>
+
+                <div class="input-group">
+                    <div class="label">
+                        <i class="fa-solid fa-battery-half"></i> Persentase Baterai
+                    </div>
+                    <input type="number" class="input-box" id="battery" placeholder="40" min="0" max="100" required>
+                    <div class="input-hint">Angka 0-100</div>
+                </div>
+
+                <div class="input-group">
+                    <div class="label">
+                        <i class="fa-solid fa-signal"></i> Nama Provider
+                    </div>
+                    <input type="text" class="input-box" id="carrier" placeholder="Telkomsel" required>
+                </div>
+
+                <div class="input-group">
+                    <div class="label">
+                        <i class="fa-solid fa-comment"></i> Pesan
+                    </div>
+                    <textarea class="input-box" id="message" placeholder="Haii bang" required style="min-height: 100px; resize: vertical;"></textarea>
+                </div>
+
+                <button class="action-btn" id="generateBtn">
+                    <i class="fa-solid fa-rocket"></i> GENERATE QUOTE
+                </button>
+                
+                <div class="loading-spinner" id="loading">
+                    <i class="fa-solid fa-circle-notch"></i>
+                </div>
+                <div class="error" id="error"></div>
+            </div>
+
+            <div class="glass-card preview-area anim-element delay-2" id="previewArea">
+                <img id="previewImage" class="preview-image" alt="Preview">
+                <a href="#" class="download-btn" id="downloadBtn" download="iphone-quote.png">
+                    <i class="fa-solid fa-download"></i> DOWNLOAD
+                </a>
+            </div>
+
+            <div class="terminal-log anim-element delay-3" id="log">
+                <div class="log-line">> System Initialized...</div>
+                <div class="log-line log-info">> Ready to generate iPhone quotes.</div>
+                <div class="log-line">> Enter details and click GENERATE QUOTE to create your screenshot.</div>
+            </div>
+
+            <div class="glass-card anim-element delay-3">
+                <div class="section-title">
+                    <i class="fa-solid fa-info-circle"></i>
+                    Panduan Penggunaan
+                </div>
+                <div class="info-content">
+                    <h3>𝘾𝙖𝙧𝙖 𝙈𝙚𝙣𝙜𝙜𝙪𝙣𝙖𝙠𝙖𝙣 𝙞𝙋𝙝𝙤𝙣𝙚 𝙌𝙪𝙤𝙩𝙚 𝙂𝙚𝙣𝙚𝙧𝙖𝙩𝙤𝙧</h3>
+                    <p>Panel ini memungkinkan Anda untuk membuat screenshot chat iPhone palsu dengan mudah. Berikut adalah panduan lengkapnya:</p>
+                    
+                    <ul>
+                        <li><span class="highlight">Jam</span>: Masukkan waktu yang ingin ditampilkan pada screenshot (format: HH:MM)</li>
+                        <li><span class="highlight">Persentase Baterai</span>: Tentukan persentase baterai iPhone (0-100)</li>
+                        <li><span class="highlight">Nama Provider</span>: Masukkan nama operator seluler yang ingin ditampilkan</li>
+                        <li><span class="highlight">Pesan</span>: Tulis pesan yang ingin ditampilkan dalam screenshot</li>
+                        <li><span class="highlight">Proses pembuatan</span>: biasanya memakan waktu 5-10 detik tergantung pada koneksi internet.</li>
+                    </ul>
+                    
+                    <div class="note-box">
+                        <p><i class="fa-solid fa-lightbulb"></i> <strong>Tips:</strong> Untuk hasil terbaik, gunakan nama provider yang sesuai dengan wilayah Anda dan pesan yang natural.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <nav class="navbar">
+            <a href="/dashboard" class="nav-item">
+                <i class="fa-solid fa-house"></i>
+            </a>
+            <a href="#" class="nav-item active">
+                <i class="fa-solid fa-mobile-alt"></i>
+            </a>
+            <a href="/execution" class="nav-item">
+                <i class="fa-solid fa-bolt-lightning"></i>
+            </a>
+            <a href="/myinfo" class="nav-item">
+                <i class="fa-solid fa-circle-info"></i>
+            </a>
+        </nav>
+    </div>
+
+    <div class="toast" id="toast">
+        <i class="fa-solid fa-info-circle"></i>
+        <span id="toast-msg">Message here</span>
+    </div>
+
+    <script>
+        // Sidebar Toggle
+        function toggleSidebar() {
+            document.getElementById('mainSidebar').classList.toggle('active');
+            document.querySelector('.overlay-backdrop').classList.toggle('active');
+        }
+
+        // Utils
+        const utils = {
+            log: (msg, type = '') => {
+                const log = document.getElementById('log');
+                const line = document.createElement('div');
+                line.className = `log-line ${type === 'error' ? 'log-error' : type === 'info' ? 'log-info' : type === 'success' ? 'log-success' : ''}`;
+                line.innerText = `> ${msg}`;
+                log.appendChild(line);
+                log.scrollTop = log.scrollHeight;
+            },
+            toast: (msg) => {
+                const t = document.getElementById('toast');
+                document.getElementById('toast-msg').innerText = msg;
+                t.classList.add('show');
+                setTimeout(() => t.classList.remove('show'), 3000);
+            },
+            loading: (state) => {
+                document.getElementById('loading').style.display = state ? 'block' : 'none';
+                document.getElementById('generateBtn').disabled = state;
+            }
+        };
+
+        // Set default time value
+        window.addEventListener('load', () => {
+            const now = new Date();
+            const h = String(now.getHours()).padStart(2, '0');
+            const m = String(now.getMinutes()).padStart(2, '0');
+            document.getElementById('time').value = `${h}:${m}`;
+        });
+
+        // Form submission for quote generation
+        const generateBtn = document.getElementById('generateBtn');
+        const error = document.getElementById('error');
+        const previewArea = document.getElementById('previewArea');
+        const previewImage = document.getElementById('previewImage');
+        const downloadBtn = document.getElementById('downloadBtn');
+
+        generateBtn.addEventListener('click', async (e) => {
+            e.preventDefault();
+            const time = document.getElementById('time').value.trim();
+            const battery = document.getElementById('battery').value;
+            const carrier = document.getElementById('carrier').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            if (!time || !battery || !carrier || !message) {
+                showError('⚠️ Semua field harus diisi!');
+                return;
+            }
+
+            error.style.display = 'none';
+            previewArea.style.display = 'none';
+            utils.loading(true);
+            generateBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> PROCESSING...';
+            utils.log(`Generating quote for: ${time}, ${battery}%, ${carrier}`, 'info');
+
+            try {
+                const url = `https://brat.siputzx.my.id/iphone-quoted?time=${encodeURIComponent(time)}&batteryPercentage=${battery}&carrierName=${encodeURIComponent(carrier)}&messageText=${encodeURIComponent(message)}&emojiStyle=apple`;
+
+                previewImage.onload = function() {
+                    previewArea.style.display = 'flex';
+                    utils.loading(false);
+                    generateBtn.innerHTML = '<i class="fa-solid fa-rocket"></i> GENERATE QUOTE';
+                    utils.toast("Quote berhasil dibuat!");
+                    utils.log(`Quote successfully generated for ${carrier}`, 'success');
+
+                    downloadBtn.onclick = async function(e) {
+                        e.preventDefault();
+                        try {
+                            const response = await fetch(url);
+                            const blob = await response.blob();
+                            const downloadUrl = URL.createObjectURL(blob);
+                            const a = document.createElement('a');
+                            a.href = downloadUrl;
+                            a.download = `iphone-quote-${Date.now()}.png`;
+                            a.click();
+                            URL.revokeObjectURL(downloadUrl);
+                            utils.log(`Downloaded: iphone-quote-${Date.now()}.png`, 'success');
+                        } catch {
+                            window.open(url, '_blank');
+                            utils.log(`Opened image in new tab`, 'info');
+                        }
+                    };
+                };
+
+                previewImage.onerror = function() {
+                    showError('❌ Gagal memuat gambar.');
+                    utils.loading(false);
+                    generateBtn.innerHTML = '<i class="fa-solid fa-rocket"></i> GENERATE QUOTE';
+                    utils.log(`Failed to load image from API`, 'error');
+                };
+
+                previewImage.src = url;
+                downloadBtn.href = url;
+
+            } catch (err) {
+                showError('Error: ' + err.message);
+                utils.log(`API Error: ${err.message}`, 'error');
+            } finally {
+                utils.loading(false);
+                generateBtn.innerHTML = '<i class="fa-solid fa-rocket"></i> GENERATE QUOTE';
+            }
+        });
+
+        function showError(message) {
+            error.textContent = message;
+            error.style.display = 'block';
+            utils.toast(message);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            utils.log('iPhone Quote Generator initialized', 'success');
+        });
+                      </script>
 
 <style>
   .tool-section {
